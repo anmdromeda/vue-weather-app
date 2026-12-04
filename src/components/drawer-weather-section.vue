@@ -1,6 +1,6 @@
 <template>
 	<div class="drawer-weather-section font-raleway">
-		<div class="drawer-weather-section__img">
+		<div class="drawer-weather-section__img" v-if="false">
 			<weather-state-img
 				width="150"
 				height="174"

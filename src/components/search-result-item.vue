@@ -30,7 +30,7 @@ export default Vue.extend({
 		},
 
 		oeid: {
-			type: Number,
+			type: [Number, String],
 			required: true,
 		},
 

@@ -79,11 +79,12 @@ import DrawerSearchInput from './drawer-search-input.vue';
 import SearchResultItem from './search-result-item.vue';
 import VBtn from './v-btn.vue';
 import Vue from 'vue';
+import { Localization } from '@/core/domain/entities/localization.entity.js';
 
 export default Vue.extend({
 	props: {
 		results: {
-			type: Array,
+			type: Array as () => Array<Localization>,
 			required: true,
 		},
 
@@ -97,6 +98,7 @@ export default Vue.extend({
 
 		requestError: {
 			required: false,
+			type: Object,
 		},
 
 		value: {
@@ -120,6 +122,8 @@ export default Vue.extend({
 		},
 
 		handleSearchSubmit: function () {
+			if (this.searchQuery.trim().length === 0) return;
+
 			this.$emit('search', this.searchQuery);
 		},
 	},

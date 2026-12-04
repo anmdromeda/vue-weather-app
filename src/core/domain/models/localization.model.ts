@@ -5,7 +5,7 @@ interface LocalizationModel {
 	coordinates: CoordinatesModel;
 	type: LocalizationType;
 	title: string;
-	oeid: number;
+	oeid: number | string;
 }
 
 export { LocalizationModel };

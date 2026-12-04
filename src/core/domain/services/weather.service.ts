@@ -8,7 +8,9 @@ export type LocalizationQueries = {
 
 interface WeatherService {
 	findLocalizations: (params: LocalizationQueries) => Promise<Localization[]>;
-	getOnEarthLocalization: (woeid: number) => Promise<OnEarthLocalization>;
+	getOnEarthLocalization: (
+		woeid: number | string,
+	) => Promise<OnEarthLocalization>;
 	getCurrentOnEarthLocalization: (
 		params: LocalizationQueries,
 	) => Promise<OnEarthLocalization>;

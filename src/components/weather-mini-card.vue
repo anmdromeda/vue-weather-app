@@ -3,7 +3,7 @@
 		<div class="weather-mini-card__content">
 			<div class="weather-mini-card__content__date">{{ date }}</div>
 
-			<div class="weather-mini-card__content__img">
+			<div v-if="false" class="weather-mini-card__content__img">
 				<weather-state-img
 					width="56"
 					height="62"
@@ -65,6 +65,7 @@ export default Vue.extend({
 		flex-direction: column;
 		align-items: center;
 		font-size: 14px;
+		gap: 12px;
 
 		&__date {
 			font-weight: $text-medium;

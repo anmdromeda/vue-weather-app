@@ -25,10 +25,10 @@ const formatDate = (dateStr: string): string => {
 	return format(convertToDate(dateStr), 'iii, dd MMM');
 };
 
-type FunctionOrNumber = ((...args: never) => never) | number;
+type FunctionOrNumber = ((...args: unknown[]) => unknown) | number;
 
 async function delay(
-	callbackOrDelayTime: (...args: never) => never,
+	callbackOrDelayTime: (...args: unknown[]) => unknown,
 	delayTime: number,
 ): Promise<void>;
 

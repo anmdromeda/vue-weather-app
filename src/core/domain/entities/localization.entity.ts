@@ -5,7 +5,7 @@ import { Coordinates } from './coordinates.entity';
 class Localization implements LocalizationModel {
 	readonly type: LocalizationType;
 	readonly title: string;
-	readonly oeid: number;
+	readonly oeid: number | string;
 	readonly coordinates: Coordinates;
 
 	constructor({
@@ -17,7 +17,7 @@ class Localization implements LocalizationModel {
 		coordinates: Coordinates;
 		type: LocalizationType;
 		title: string;
-		oeid: number;
+		oeid: number | string;
 	}) {
 		this.coordinates = coordinates;
 		this.type = type;

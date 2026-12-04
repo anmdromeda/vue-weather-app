@@ -28,7 +28,7 @@
 
 				<toggle-theme-btn
 					:mode="themeMode"
-					@toggle="theme => $emit('toggle-theme', theme)"
+					@toggle="$emit('toggle-theme', $event)"
 				/>
 			</div>
 		</div>
@@ -52,13 +52,13 @@
 				<weather-wind-status-card
 					:orientation="displayedWeather.wind.direction_compass"
 					:value="String(Math.round(displayedWeather.wind.speed))"
-					unity="mph"
+					unity="kmh"
 				/>
 
 				<weather-humidity-card :value="String(displayedWeather.humidity)" />
 
 				<weather-visibility-card
-					:value="displayedWeather.visibility.toPrecision(2)"
+					:value="displayedWeather.visibility.toFixed(1)"
 					unity="miles"
 				/>
 
@@ -154,7 +154,7 @@ import WeatherWindStatusChart from './weather-wind-status-chart.vue';
 export default Vue.extend({
 	props: {
 		computedWeathers: {
-			type: Array,
+			type: Array as () => Array<ComputedWeather>,
 		},
 
 		weathers: {
@@ -163,7 +163,7 @@ export default Vue.extend({
 		},
 
 		displayedWeather: {
-			type: Object as () => ComputedWeather,
+			type: Object as () => Weather,
 			required: true,
 		},
 
@@ -239,7 +239,7 @@ export default Vue.extend({
 			});
 		},
 
-		getTempChartData: function (weathers: ComputedWeather[]) {
+		getTempChartData: function (weathers: (ComputedWeather | Weather)[]) {
 			const min = weathers.map(weather => weather.temperature.min);
 			const max = weathers.map(weather => weather.temperature.max);
 			const current = weathers.map(weather => weather.temperature.current);
@@ -307,7 +307,7 @@ export default Vue.extend({
 		grid-template-columns: repeat(auto-fit, minmax(120px, 2fr));
 		justify-content: center;
 		justify-items: center;
-		gap: 26px;
+		gap: 12px;
 		width: 100%;
 		max-width: 480px;
 		margin: 0 auto;
@@ -413,7 +413,7 @@ export default Vue.extend({
 
 		&__weather-cards {
 			grid-template-columns: repeat(5, 140px);
-			justify-content: space-between;
+			// justify-content: space-between;
 		}
 
 		&__today-highlights,

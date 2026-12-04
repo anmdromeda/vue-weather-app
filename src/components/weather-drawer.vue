@@ -118,7 +118,7 @@ export default Vue.extend({
 				this.results = [];
 
 				const results = await searchLocalizations({
-					query: searchQuery,
+					query: searchQuery || '',
 				});
 
 				this.results = [...results];
@@ -153,9 +153,7 @@ export default Vue.extend({
 				this.setIsFetchingCurrentLocationData(true);
 				this.setFetchCurrentLocationDataError(null);
 
-				const onEarthLocalization = await getCurrentOnEarthLocalization({
-					query: 'san',
-				});
+				const onEarthLocalization = await getCurrentOnEarthLocalization({});
 
 				await this.dispatchAfterGetOnEarth(onEarthLocalization);
 			} catch (error) {

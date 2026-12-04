@@ -61,7 +61,7 @@ class MetaweatherService implements WeatherService {
 	};
 
 	public getOnEarthLocalization = async (
-		woeid: number,
+		woeid: number | string,
 	): Promise<OnEarthLocalization> => {
 		const url = `/location/${woeid}`;
 
