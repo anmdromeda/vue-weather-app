@@ -8,7 +8,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import Chart, { ChartItem } from 'chart.js/auto';
+import { ChartItem, Chart } from 'chart.js';
 
 export default Vue.extend({
 	props: {
