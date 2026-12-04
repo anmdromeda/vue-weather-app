@@ -16,10 +16,10 @@
 						<weather-content
 							:computed-weathers="computedWeathers"
 							:displayed-weather="displayedWeather"
-							:key="displayedWeather.id"
+							:key="displayedWeather?.id"
 							:temperature-unity="tempUnity"
 							:theme-mode="appTheme"
-							:weathers="onEarthLocalization.weathers"
+							:weathers="onEarthLocalization?.weathers"
 							@toggle-temperature-unity="handleTemperatureToggle"
 							@toggle-theme="handleToggleTheme"
 							v-if="Boolean(displayedWeather)"
@@ -105,10 +105,10 @@ export default Vue.extend({
 	},
 
 	computed: {
-		computedWeather: function (): ComputedWeather | null {
-			const weather = this.displayedWeather as Weather | null;
+		computedWeather: function (): ComputedWeather | undefined {
+			const weather = this.displayedWeather as Weather | undefined;
 
-			if (!weather) return null;
+			if (!weather) return undefined;
 
 			return getComputedWeather(weather, { temp_unity: this.tempUnity });
 		},

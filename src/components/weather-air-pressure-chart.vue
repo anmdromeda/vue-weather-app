@@ -7,7 +7,36 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { ChartItem, Chart } from 'chart.js';
+
+import {
+	Chart,
+	ChartItem,
+	LineController,
+	LineElement,
+	PointElement,
+	LinearScale,
+	CategoryScale,
+	Tooltip,
+	Legend,
+	RadarController,
+	RadialLinearScale,
+	PolarAreaController,
+	ArcElement,
+} from 'chart.js';
+
+Chart.register(
+	LineController,
+	LineElement,
+	PointElement,
+	LinearScale,
+	CategoryScale,
+	Tooltip,
+	Legend,
+	RadarController,
+	RadialLinearScale,
+	PolarAreaController,
+	ArcElement,
+);
 
 export default Vue.extend({
 	props: {

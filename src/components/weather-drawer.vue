@@ -42,11 +42,11 @@
 			<template #content>
 				<div class="drawer__content">
 					<drawer-weather-section
-						:date="computedWeather.date"
+						:date="computedWeather?.date"
 						:location="localization"
-						:state-img="computedWeather.state_img"
-						:state="computedWeather.state"
-						:temperature="computedWeather.temperature"
+						:state-img="computedWeather?.state_img"
+						:state="computedWeather?.state"
+						:temperature="computedWeather?.temperature"
 					/>
 				</div>
 
@@ -77,14 +77,16 @@ import DrawerWeatherSection from './drawer-weather-section.vue';
 import GpsFixedIcon from './icons/gps-fixed-icon.vue';
 import RenderComponent from './render-component.vue';
 import VBtn from './v-btn.vue';
-import Vue from 'vue';
+import Vue, { PropType } from 'vue';
 import WeatherService from '@/services/weather.service';
 import WeatherServiceError from '@/core/errors/weather.service.error';
+import { ComputedWeather } from '@/App.vue';
 
 export default Vue.extend({
 	props: {
 		computedWeather: {
-			required: true,
+			required: false,
+			type: Object as PropType<ComputedWeather | null>,
 		},
 	},
 
